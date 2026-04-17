@@ -1,0 +1,87 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "fast-dynamics"
+version = "0.1.0"
+description = "GPU-native batched dynamics for Meta UMA models via NVIDIA ALCHEMI toolkit"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "Apache-2.0" }
+authors = [{ name = "minkyu1022" }]
+keywords = ["molecular-dynamics", "machine-learning", "interatomic-potential", "uma", "fairchem", "nvalchemi"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: Apache Software License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Chemistry",
+    "Topic :: Scientific/Engineering :: Physics",
+]
+dependencies = [
+    "torch>=2.5.0",
+    "numpy>=1.24",
+    "ase>=3.22",
+    "fairchem-core>=2.19",
+    "nvalchemi-toolkit>=0.1.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "pytest-cov>=4.0",
+    "pytest-timeout>=2.1",
+    "ruff>=0.6",
+    "mypy>=1.8",
+]
+docs = [
+    "sphinx>=7.0",
+    "furo",
+    "myst-parser",
+]
+
+[project.urls]
+Homepage = "https://github.com/minkyu1022/fast-dynamics"
+Repository = "https://github.com/minkyu1022/fast-dynamics"
+Issues = "https://github.com/minkyu1022/fast-dynamics/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["fast_dynamics"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "C4"]
+ignore = ["E501", "B008"]
+
+[tool.ruff.lint.per-file-ignores]
+"__init__.py" = ["F401"]
+"tests/*.py" = ["S101"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = "test_*.py"
+addopts = "-v --strict-markers --tb=short"
+markers = [
+    "gpu: requires CUDA GPU",
+    "slow: long-running tests",
+    "uma: requires UMA checkpoint download",
+]
+
+[tool.coverage.run]
+source = ["fast_dynamics"]
+branch = true
+
+[tool.coverage.report]
+exclude_lines = [
+    "pragma: no cover",
+    "raise NotImplementedError",
+    "if TYPE_CHECKING:",
+    "if __name__ == .__main__.:",
+]
