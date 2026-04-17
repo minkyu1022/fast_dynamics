@@ -23,10 +23,8 @@ marshalling, so you can drive UMA through `nvalchemi.dynamics.FIRE`,
 ## Install
 
 ```bash
-pip install fast-dynamics
-# or from source:
-git clone https://github.com/minkyu1022/fast-dynamics
-cd fast-dynamics
+git clone https://github.com/minkyu1022/fast_dynamics
+cd fast_dynamics
 pip install -e .
 ```
 
