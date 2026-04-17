@@ -54,6 +54,22 @@ outputs = model(batch)
 print(outputs["energy"].shape, outputs["forces"].shape)  # (2, 1), (16, 3)
 ```
 
+### Batched FIRE relaxation
+
+```python
+from fast_dynamics import UMAWrapper, prepare_batch_for_dynamics
+from nvalchemi.dynamics import FIRE
+
+model = UMAWrapper.from_checkpoint("uma-s-1p1", task_name="oc20", device="cuda")
+prepare_batch_for_dynamics(batch)  # allocate forces/energy/stress
+fire = FIRE(model, dt=0.02, n_steps=80)
+fire.run(batch)
+```
+
+`prepare_batch_for_dynamics` pre-allocates the output tensors FIRE /
+NVTLangevin read before the first `compute()`. Skipping it raises
+`AttributeError: 'Batch' has no attribute 'forces'` on the first step.
+
 See `examples/` for batched FIRE relaxation and NVT Langevin MD.
 
 ## Design
